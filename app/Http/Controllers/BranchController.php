@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\banks;
+use App\Models\branches;
 use Illuminate\Http\Request;
 
-class BanksController extends Controller
+class BranchController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -34,7 +34,7 @@ class BanksController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(banks $banks)
+    public function show()
     {
         //
     }
@@ -42,7 +42,7 @@ class BanksController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(banks $banks)
+    public function edit()
     {
         //
     }
@@ -50,7 +50,7 @@ class BanksController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, banks $banks)
+    public function update()
     {
         //
     }
@@ -58,7 +58,7 @@ class BanksController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(banks $banks)
+    public function destroy()
     {
         //
     }

@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class users extends Model
+class User extends Model
 {
     protected $fillable = [
         'employee_id',
@@ -23,16 +23,16 @@ class users extends Model
 
     public function bank()
     {
-        return $this->belongsTo(banks::class);
+        return $this->belongsTo(Bank::class);
     }
 
     public function branch()
     {
-        return $this->belongsTo(branches::class);
+        return $this->belongsTo(Branch::class);
     }
 
     public function transactions()
     {
-        return $this->hasMany(transactions::class);
+        return $this->hasMany(Transaction::class);
     }
 }

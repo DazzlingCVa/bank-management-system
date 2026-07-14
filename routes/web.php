@@ -2,7 +2,7 @@
 
 use App\Http\Controllers\Auth\LoginController as LoginController;
 use App\Http\Controllers\Auth\PinController as PinController;
-use App\Http\Controllers\Manager\DashboardController as DashboardController;
+use App\Http\Controllers\Manager\DashboardController;
 use App\Http\Controllers\Manager\UsersController;
 use Illuminate\Support\Facades\Route;
 
@@ -19,8 +19,8 @@ Route::post('/verify-pin', [PinController::class, 'check'])->name('pin.check');
 
 Route::prefix('manager')->name('manager.')->group(function () {
 
-    // Route::get('/dashboard', [DashboardController::class, 'index'])
-    //     ->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])
+        ->name('dashboard');
 
     Route::get('/users', [UsersController::class, 'index'])
         ->name('users.index');

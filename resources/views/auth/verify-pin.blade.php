@@ -8,15 +8,19 @@
 
             <div class="card shadow">
 
-                <div class="card-header bg-success text-white text-center">
+                <div class="card-header bg-warning">
 
-                    <h3>Set PIN</h3>
+                    <h3 class="text-center">
+
+                        Verify PIN
+
+                    </h3>
 
                 </div>
 
                 <div class="card-body">
 
-                    <form action="{{ route('pin.store') }}" method="POST">
+                    <form action="{{ route('pin.check') }}" method="POST">
 
                         @csrf
 
@@ -34,23 +38,11 @@
 
                         </div>
 
-                        <div class="mb-3">
-
-                            <label>
-
-                                Confirm PIN
-
-                            </label>
-
-                            <input type="password" maxlength="4" name="confirm_pin" class="form-control">
-
-                        </div>
-
                         <div class="d-grid">
 
-                            <button class="btn btn-success">
+                            <button class="btn btn-warning">
 
-                                Save PIN
+                                Login
 
                             </button>
 

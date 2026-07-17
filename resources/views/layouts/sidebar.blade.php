@@ -33,30 +33,32 @@
                     👥 Customer List
                 </a>
             </li>
+            @if(session('user_id'))
+                <li class="nav-item mb-2">
+                    <a href="{{ route('manager.deposit.index', session('user_id')) }}" class="nav-link text-white">
+                        💰 Deposit
+                    </a>
+                </li>
 
-            <li class="nav-item mb-2">
-                <a href="{{ route('manager.deposit') }}" class="nav-link text-white">
-                    💰 Deposit
-                </a>
-            </li>
+                <li class="nav-item mb-2">
+                    <a href="{{ route('manager.withdraw.index', session('user_id')) }}" class="nav-link text-white">
+                        💸 Withdraw
+                    </a>
+                </li>
+                <li class="nav-item mb-2">
+                    <a href="{{ route('manager.transactions') }}" class="nav-link text-white">
+                        📜 Transaction History
+                    </a>
+                </li>
 
-            <li class="nav-item mb-2">
-                <a href="{{ route('manager.withdraw') }}" class="nav-link text-white">
-                    💸 Withdraw
-                </a>
-            </li>
 
-            <li class="nav-item mb-2">
-                <a href="{{ route('manager.transactions') }}" class="nav-link text-white">
-                    📜 Transaction History
-                </a>
-            </li>
+                <li class="nav-item mb-2">
+                    <a href="{{ route('manager.pin.index', session('user_id')) }}" class="nav-link text-white">
+                        🔐 Change PIN
+                    </a>
 
-            <li class="nav-item mb-2">
-                <a href="{{ route('manager.pin.change') }}" class="nav-link text-white">
-                    🔐 Change PIN
-                </a>
-            </li>
+                </li>
+            @endif
 
             <li class="nav-item mt-4">
                 <a href="{{ route('logout') }}" class="btn btn-danger w-100">

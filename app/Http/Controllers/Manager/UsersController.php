@@ -13,14 +13,24 @@ class UsersController extends Controller
     /**
      * Customer List
      */
-    public function index()
+    public function index(Request $request)
     {
-        $users = User::with('bank','branch')
-                    ->where('role','customer')
-                    ->latest()
-                    ->paginate(10);
+        $search = $request->input('search');
 
-        return view('manager.users.index', compact('users'));
+        $data = User::with('bank', 'branch')->
+            where('role', 'customer')
+            ->when($search, function ($query) use ($search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('employee_id', 'like', "%{$search}%")
+                        ->orWhere('name', 'like', "%{$search}%")
+                        ->orWhere('username', 'like', "%{$search}%")
+                        ->orWhere('email', 'like', "%{$search}%")
+                        ->orWhere('mobile', 'like', "%{$search}%");
+                });
+            })
+            ->Paginate(10)
+            ->withQueryString();
+        return view('manager.users.index', compact('data'));
     }
 
     /**
@@ -28,10 +38,9 @@ class UsersController extends Controller
      */
     public function create()
     {
-        $banks = Bank::where('status','Active')->get();
-        $branches = Branch::where('status','Active')->get();
-
-        return view('manager.users.create', compact('banks','branches'));
+        $banks = Bank::where('status', 'Active')->get();
+        $branches = Branch::where('status', 'Active')->get();
+        return view('manager.users.create', compact('banks', 'branches'));
     }
 
     /**
@@ -40,44 +49,34 @@ class UsersController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'employee_id'   => 'required|unique:users',
-            'name'          => 'required',
-            'username'      => 'required|unique:users',
-            'email'         => 'required|email|unique:users',
-            'mobile'        => 'required|digits:10',
-            'bank_id'       => 'required',
-            'branch_id'     => 'required',
-            'balance'       => 'required|numeric|min:0'
+            'employee_id' => 'required|unique:users',
+            'name' => 'required',
+            'username' => 'required|unique:users',
+            'email' => 'required|email|unique:users',
+            'mobile' => 'required|digits:10',
+            'bank_id' => 'required',
+            'branch_id' => 'required',
+            'balance' => 'required|numeric|min:0'
         ]);
 
         User::create([
-
             'employee_id' => $request->employee_id,
-
             'name' => $request->name,
-
             'username' => $request->username,
-
             'email' => $request->email,
-
             'mobile' => $request->mobile,
-
             'role' => 'customer',
-
-            'account_number' => rand(1000000000,9999999999),
-
+            'account_number' => rand(1000000000, 9999999999),
             'bank_id' => $request->bank_id,
-
             'branch_id' => $request->branch_id,
-
+            'pin' => 0,
             'balance' => $request->balance,
-
             'status' => 'Active'
         ]);
 
         return redirect()
-                ->route('manager.users.index')
-                ->with('success','Customer Added Successfully');
+            ->route('manager.users.index')
+            ->with('success', 'Customer Added Successfully');
     }
 
     /**
@@ -86,70 +85,49 @@ class UsersController extends Controller
     public function edit($id)
     {
         $user = User::findOrFail($id);
-
         $banks = Bank::all();
-
         $branches = Branch::all();
-
-        return view('manager.users.edit',
-            compact('user','banks','branches'));
+        return view(
+            'manager.users.edit',
+            compact('user', 'banks', 'branches')
+        );
     }
 
     /**
      * Update Customer
      */
-    public function update(Request $request,$id)
+    public function update(Request $request, $id)
     {
         $request->validate([
-
             'employee_id' =>
-            'required|unique:users,employee_id,'.$id,
-
+                'required|unique:users,employee_id,' . $id,
             'name' => 'required',
-
             'username' =>
-            'required|unique:users,username,'.$id,
-
+                'required|unique:users,username,' . $id,
             'email' =>
-            'required|email|unique:users,email,'.$id,
-
+                'required|email|unique:users,email,' . $id,
             'mobile' => 'required|digits:10',
-
             'bank_id' => 'required',
-
             'branch_id' => 'required',
-
             'balance' => 'required|numeric|min:0'
-
         ]);
 
         $user = User::findOrFail($id);
-
         $user->update([
-
-            'employee_id'=>$request->employee_id,
-
-            'name'=>$request->name,
-
-            'username'=>$request->username,
-
-            'email'=>$request->email,
-
-            'mobile'=>$request->mobile,
-
-            'bank_id'=>$request->bank_id,
-
-            'branch_id'=>$request->branch_id,
-
-            'balance'=>$request->balance,
-
-            'status'=>$request->status
-
+            'employee_id' => $request->employee_id,
+            'name' => $request->name,
+            'username' => $request->username,
+            'email' => $request->email,
+            'mobile' => $request->mobile,
+            'bank_id' => $request->bank_id,
+            'branch_id' => $request->branch_id,
+            'balance' => $request->balance,
+            'status' => $request->status
         ]);
 
         return redirect()
-                ->route('manager.users.index')
-                ->with('success','Customer Updated Successfully');
+            ->route('manager.users.index')
+            ->with('success', 'Customer Updated Successfully');
     }
 
     /**
@@ -158,11 +136,20 @@ class UsersController extends Controller
     public function destroy($id)
     {
         $user = User::findOrFail($id);
-
-        $user->delete();
+        $user->status = 'Inactive';
+        $user->save();
 
         return redirect()
-                ->route('manager.users.index')
-                ->with('success','Customer Deleted Successfully');
+            ->route('manager.users.index')
+            ->with('success', 'Customer Inactivated Successfully');
+    }
+
+    public function getBranches($bank_id)
+    {
+        $branches = Branch::where('bank_id', $bank_id)
+            ->where('status', 'Active')
+            ->get();
+
+        return response()->json($branches);
     }
 }

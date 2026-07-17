@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\branches;
+use App\Models\Branch;
 use Illuminate\Http\Request;
 
 class BranchController extends Controller
@@ -10,56 +10,29 @@ class BranchController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
         //
+        $data = Branch::all();
+        return response()->json(["status" => true, "data" => $data]);
     }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
         //
+        $valid = $request->validate([
+            'bank_id' => 'required',
+            'branch_name' => 'required',
+            'branch_code' => 'required|unique:branches',
+            'ifsc_code' => 'required|unique:branches',
+            'manager_name' => 'required',
+            'phone' => 'required|digits:10',
+            'email' => 'required|email|unique:branches',
+            'city' => 'required',
+            'address' => 'required',
+            'status' => 'required',
+        ]);
+        Branch::create($valid);
+        return response()->json(["status" => true, "msg" => "Data Created Sucessfully"]);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show()
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit()
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update()
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy()
-    {
-        //
-    }
 }

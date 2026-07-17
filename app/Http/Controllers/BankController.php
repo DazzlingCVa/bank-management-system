@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\banks;
+use App\Models\Bank;
 use Illuminate\Http\Request;
 
 class BankController extends Controller
@@ -10,56 +10,26 @@ class BankController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
         //
+        $data = Bank::all();
+        return response()->json(["status" => true, "data" => $data]);
     }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
         //
+        $valid = $request->validate([
+            'bank_name' => 'required|string|max:100|unique:banks,bank_name',
+            'bank_code' => 'required|string|max:20|unique:banks,bank_code',
+            'ifsc_code' => 'required|string|max:20|unique:banks,ifsc_code',
+            'head_office' => 'required|string|max:150',
+            'email' => 'required|email|max:100|unique:banks,email',
+            'phone' => 'required|digits:10',
+            'status' => 'required|in:Active,Inactive',
+        ]);
+        Bank::create($valid);
+        return response()->json(["status" => true, "msg" => "Data Created Sucessfully"]);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show()
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit()
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update()
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy()
-    {
-        //
-    }
 }

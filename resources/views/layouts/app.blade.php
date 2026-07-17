@@ -9,6 +9,42 @@
 
 </head>
 
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+
+        $('#bank_id').change(function () {
+
+            let bankId = $(this).val();
+
+            $('#branch_id').html('<option value="">Loading...</option>');
+
+            $.ajax({
+                url: '/get-branches/' + bankId,
+                type: 'GET',
+                success: function (data) {
+
+                    let option = '<option value="">Select Branch</option>';
+
+                    $.each(data, function (key, value) {
+
+                        option += '<option value="' + value.id + '">'
+                            + value.branch_name +
+                            '</option>';
+
+                    });
+
+                    $('#branch_id').html(option);
+
+                }
+            });
+
+        });
+
+    });
+</script>
+
 <body>
 
     <div class="container-fluid">

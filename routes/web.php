@@ -2,8 +2,14 @@
 
 use App\Http\Controllers\Auth\LoginController as LoginController;
 use App\Http\Controllers\Auth\PinController as PinController;
+
+use App\Http\Controllers\Manager\ChangePinController;
 use App\Http\Controllers\Manager\DashboardController;
+use App\Http\Controllers\Manager\DepositController;
+use App\Http\Controllers\Manager\ReceiptController;
+use App\Http\Controllers\Manager\TransactionController;
 use App\Http\Controllers\Manager\UsersController;
+use App\Http\Controllers\Manager\WithdrawController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -28,24 +34,46 @@ Route::prefix('manager')->name('manager.')->group(function () {
     Route::get('/users/create', [UsersController::class, 'create'])
         ->name('users.create');
 
-    Route::get('/deposit', function () {
-        return "Deposit Module";
-    })->name('deposit');
+    Route::post('/users/store', [UsersController::class, 'store'])
+        ->name('users.store');
 
-    Route::get('/withdraw', function () {
-        return "Withdraw Module";
-    })->name('withdraw');
+    Route::get('/users/{id}/edit', [UsersController::class, 'edit'])
+        ->name('users.edit');
 
-    Route::get('/transactions', function () {
-        return "Transaction History";
-    })->name('transactions');
+    Route::put('/users/{id}', [UsersController::class, 'update'])
+        ->name('users.update');
 
-    Route::get('/change-pin', function () {
-        return "Change PIN";
-    })->name('pin.change');
+    Route::delete('/users/{id}', [UsersController::class, 'destroy'])
+        ->name('users.destroy');
+
+    Route::get('/deposit/{id}', [DepositController::class, 'index'])
+        ->name('deposit.index');
+
+    Route::post('/deposit/{id}', [DepositController::class, 'store'])
+        ->name('deposit.store');
+
+    Route::get('/withdraw/{id}', [WithdrawController::class, 'index'])
+        ->name('withdraw.index');
+
+    Route::post('/withdraw/{id}', [WithdrawController::class, 'store'])
+        ->name('withdraw.store');
+
+    Route::get('/transactions', [TransactionController::class, 'index'])
+        ->name('transactions');
+
+    Route::get('/receipt/{id}', [ReceiptController::class, 'download'])
+        ->name('receipt.download');
+
+    Route::get('/change-pin/{id}', [ChangePinController::class, 'index'])
+        ->name('pin.index');
+
+    Route::post('/change-pin/{id}', [ChangePinController::class, 'update'])
+        ->name('pin.update');
 
 });
 
+Route::get('/get-branches/{bank_id}', [UsersController::class, 'getBranches'])
+    ->name('manager.users.branches');
 
 Route::get('/logout', function () {
 

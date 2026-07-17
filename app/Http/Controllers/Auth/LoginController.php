@@ -30,27 +30,21 @@ class LoginController extends Controller
             ->first();
 
         if (!$user) {
-
             return back()
                 ->withInput()
                 ->with('error', 'Invalid Username.');
-
         }
 
         /*
         First Time Login
         */
-
         if (empty($user->pin)) {
-
             return redirect()->route('pin.create', $user->id);
-
         }
 
         /*
         Existing User
         */
-
         return redirect()->route('pin.verify', $user->id);
 
     }

@@ -16,9 +16,11 @@ class UsersController extends Controller
     public function index(Request $request)
     {
         $search = $request->input('search');
+        $manager = User::find(session('user_id'));
 
         $data = User::with('bank', 'branch')->
             where('role', 'customer')
+            ->where('bank_id', $manager->bank_id)
             ->when($search, function ($query) use ($search) {
                 $query->where(function ($q) use ($search) {
                     $q->where('employee_id', 'like', "%{$search}%")
@@ -38,9 +40,15 @@ class UsersController extends Controller
      */
     public function create()
     {
-        $banks = Bank::where('status', 'Active')->get();
-        $branches = Branch::where('status', 'Active')->get();
-        return view('manager.users.create', compact('banks', 'branches'));
+        $manager = User::findOrFail(session('user_id'));
+
+        $bank = Bank::findOrFail($manager->bank_id);
+
+        $branches = Branch::where('bank_id', $manager->bank_id)
+            ->where('status', 'Active')
+            ->get();
+
+        return view('manager.users.create', compact('bank', 'branches'));
     }
 
     /**
@@ -48,13 +56,15 @@ class UsersController extends Controller
      */
     public function store(Request $request)
     {
+
+        $manager = User::findOrFail(session('user_id'));
+
         $request->validate([
             'employee_id' => 'required|unique:users',
             'name' => 'required',
             'username' => 'required|unique:users',
             'email' => 'required|email|unique:users',
             'mobile' => 'required|digits:10',
-            'bank_id' => 'required',
             'branch_id' => 'required',
             'balance' => 'required|numeric|min:0'
         ]);
@@ -67,7 +77,7 @@ class UsersController extends Controller
             'mobile' => $request->mobile,
             'role' => 'customer',
             'account_number' => rand(1000000000, 9999999999),
-            'bank_id' => $request->bank_id,
+            'bank_id' => $manager->bank_id,
             'branch_id' => $request->branch_id,
             'pin' => 0,
             'balance' => $request->balance,
@@ -84,12 +94,15 @@ class UsersController extends Controller
      */
     public function edit($id)
     {
+        $manager = User::findOrFail(session('user_id'));
         $user = User::findOrFail($id);
-        $banks = Bank::all();
-        $branches = Branch::all();
+        $bank = Bank::findOrFail($manager->bank_id);
+        $branches = Branch::where('bank_id', $manager->bank_id)
+            ->where('status', 'Active')
+            ->get();
         return view(
             'manager.users.edit',
-            compact('user', 'banks', 'branches')
+            compact('user', 'bank', 'branches')
         );
     }
 
@@ -98,6 +111,8 @@ class UsersController extends Controller
      */
     public function update(Request $request, $id)
     {
+        $manager = User::findOrFail(session('user_id'));
+
         $request->validate([
             'employee_id' =>
                 'required|unique:users,employee_id,' . $id,
@@ -107,7 +122,6 @@ class UsersController extends Controller
             'email' =>
                 'required|email|unique:users,email,' . $id,
             'mobile' => 'required|digits:10',
-            'bank_id' => 'required',
             'branch_id' => 'required',
             'balance' => 'required|numeric|min:0'
         ]);
@@ -119,7 +133,7 @@ class UsersController extends Controller
             'username' => $request->username,
             'email' => $request->email,
             'mobile' => $request->mobile,
-            'bank_id' => $request->bank_id,
+            'bank_id' => $manager->bank_id,
             'branch_id' => $request->branch_id,
             'balance' => $request->balance,
             'status' => $request->status

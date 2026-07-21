@@ -15,32 +15,26 @@
             <div class="card-body">
 
                 @if(session('success'))
-
                     <div class="alert alert-success">
-
                         {{ session('success') }}
-
                     </div>
+                @endif
 
+                @if(session('error'))
+                    <div class="alert alert-danger">
+                        {{ session('error') }}
+                    </div>
                 @endif
 
                 @if($errors->any())
-
                     <div class="alert alert-danger">
-
-                        <ul>
-
+                        <ul class="mb-0">
                             @foreach($errors->all() as $error)
-
                                 <li>{{ $error }}</li>
-
                             @endforeach
-
                         </ul>
-
                     </div>
-
-                @endif
+                @endif  
 
                 <form action="{{ route('manager.withdraw.store', $user->id) }}" method="POST">
 
@@ -87,7 +81,7 @@
 
                     </div>
 
-                    <button class="btn btn-success">
+                    <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#pinModal">
 
                         Withdraw
 
@@ -98,6 +92,62 @@
                         Back
 
                     </a>
+
+                    <!-- PIN Modal -->
+
+                    <div class="modal fade" id="pinModal" tabindex="-1" aria-hidden="true">
+
+                        <div class="modal-dialog modal-dialog-centered">
+
+                            <div class="modal-content">
+
+                                <div class="modal-header bg-primary text-white">
+
+                                    <h5 class="modal-title">
+                                        Confirm Withdraw
+                                    </h5>
+
+                                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal">
+                                    </button>
+
+                                </div>
+
+                                <div class="modal-body">
+
+                                    <div class="mb-3">
+
+                                        <label class="form-label">
+                                            Enter 4-Digit Transaction PIN
+                                        </label>
+
+                                        <input type="password" name="pin" class="form-control" maxlength="4" minlength="4"
+                                            placeholder="****" required>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="modal-footer">
+
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+
+                                        Cancel
+
+                                    </button>
+
+                                    <button type="submit" class="btn btn-success">
+
+                                        Confirm Withdraw
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
 
                 </form>
 

@@ -10,9 +10,10 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        $totalCustomers = User::where('role', 'customer')->count();
-
         $manager = User::find(session('user_id'));
+
+        $totalCustomers = User::where('role', 'customer')->Where('bank_id', $manager->bank_id)->count();
+
 
         $totalBalance = $manager->balance;
 
@@ -24,7 +25,7 @@ class DashboardController extends Controller
             ->where('transaction_type', 'Withdraw')
             ->count();
 
-        $data = User::where('role', 'customer')->paginate(10);
+        $data = User::where('role', 'customer')->Where('bank_id', $manager->bank_id)->paginate(10);
 
         // $totalBalance = User::where('role', 'manager')->get('balance');
         // $totalDeposit = Transaction::where('transaction_type', 'Deposit')->sum('amount');
@@ -36,7 +37,8 @@ class DashboardController extends Controller
             'totalBalance',
             'totalDeposit',
             'totalWithdraw',
-            'data'
+            'data',
+            'manager'
         ));
     }
 }

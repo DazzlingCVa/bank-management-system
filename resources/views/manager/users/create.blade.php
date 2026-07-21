@@ -102,19 +102,9 @@
 
                             <label class="form-label">Bank</label>
 
-                            <select name="bank_id" id="bank_id" class="form-select">
+                            <input type="text" class="form-control" value="{{ $bank->bank_name }}" readonly>
 
-                                <option value="">Select Bank</option>
-
-                                @foreach($banks as $bank)
-
-                                    <option value="{{ $bank->id }}">
-                                        {{ $bank->bank_name }}
-                                    </option>
-
-                                @endforeach
-
-                            </select>
+                            <input type="hidden" name="bank_id" value="{{ $bank->id }}">
 
                         </div>
 
@@ -122,9 +112,19 @@
 
                             <label class="form-label">Branch</label>
 
-                            <select name="branch_id" id="branch_id" class="form-select">
+                            <select name="branch_id" class="form-select">
 
                                 <option value="">Select Branch</option>
+
+                                @foreach($branches as $branch)
+
+                                    <option value="{{ $branch->id }}">
+
+                                        {{ $branch->branch_name }}
+
+                                    </option>
+
+                                @endforeach
 
                             </select>
 

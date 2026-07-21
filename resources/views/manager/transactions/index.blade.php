@@ -12,6 +12,31 @@
 
             </div>
 
+            <form method="GET" action="{{ route('manager.transactions.index') }}" class="row mb-3" >
+
+                <div class="col-md-3">
+
+                    <label class="form-label">Select Employee</label>
+
+                    <select name="employee_id" class="form-select" onchange="this.form.submit()">
+
+                        <option value="">All Employees</option>
+                        @foreach($employees as $employee)
+
+                            <option value="{{ $employee->id }}" {{ request('employee_id') == $employee->id ? 'selected' : '' }}>
+
+                                {{ $employee->name }} ({{ $employee->account_number }})
+
+                            </option>
+
+                        @endforeach
+
+                    </select>
+
+                </div>
+
+            </form>
+
             <div class="card-body">
 
                 <table class="table table-bordered table-hover">

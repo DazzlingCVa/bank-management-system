@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\Transaction;
+use Illuminate\Support\Facades\Hash;
 
 class DepositController extends Controller
 {
@@ -19,10 +20,18 @@ class DepositController extends Controller
     public function store(Request $request, $id)
     {
         $request->validate([
-            'amount' => 'required|numeric|min:1'
+            'amount' => 'required|numeric|min:1',
+            'pin' => 'required|digits:4',
         ]);
 
+
         $user = User::findOrFail($id);
+
+        if (!Hash::check($request->pin, $user->pin)) {
+            return back()
+                ->withInput()
+                ->with('error', 'Invalid Transaction PIN');
+        }
 
         $balanceBefore = $user->balance;
 

@@ -148,6 +148,18 @@
 
                         </div>
 
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label">Role</label>
+
+                            <select name="role" class="form-select">
+                                <option value="">Select Role</option>
+                                <option value="manager">Manager</option>
+                                <option value="customer">Customer</option>
+                            </select>
+
+                        </div>
+
                     </div>
 
                     <div class="mt-3">

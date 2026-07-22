@@ -66,6 +66,7 @@ class UsersController extends Controller
             'email' => 'required|email|unique:users',
             'mobile' => 'required|digits:10',
             'branch_id' => 'required',
+            'role' => 'required',
             'balance' => 'required|numeric|min:0'
         ]);
 
@@ -75,7 +76,7 @@ class UsersController extends Controller
             'username' => $request->username,
             'email' => $request->email,
             'mobile' => $request->mobile,
-            'role' => 'customer',
+            'role' => $request->role,
             'account_number' => rand(1000000000, 9999999999),
             'bank_id' => $manager->bank_id,
             'branch_id' => $request->branch_id,
@@ -123,6 +124,7 @@ class UsersController extends Controller
                 'required|email|unique:users,email,' . $id,
             'mobile' => 'required|digits:10',
             'branch_id' => 'required',
+            'role' => 'required',
             'balance' => 'required|numeric|min:0'
         ]);
 
@@ -136,7 +138,8 @@ class UsersController extends Controller
             'bank_id' => $manager->bank_id,
             'branch_id' => $request->branch_id,
             'balance' => $request->balance,
-            'status' => $request->status
+            'status' => $request->status,
+            "role" => $request->role
         ]);
 
         return redirect()

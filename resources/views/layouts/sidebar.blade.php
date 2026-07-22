@@ -13,12 +13,6 @@
         </li>
 
         <li class="nav-item mb-2">
-            <a href="{{ route('manager.users.create') }}" class="nav-link text-white">
-                ➕ Add Customer
-            </a>
-        </li>
-
-        <li class="nav-item mb-2">
             <a href="{{ route('manager.users.index') }}" class="nav-link text-white">
                 👥 Customer List
             </a>
